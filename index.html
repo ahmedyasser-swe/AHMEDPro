@@ -251,6 +251,7 @@ const C={
   email:"ahm169206@gmail.com",
   phone:"01023760745",
   whatsapp:"201023760745",
+  pinFirst:["Gym-Tracker-Pro"],             // repo names shown first, in this order
   hideRepos:["Iron-Track"],                 // repo names to hide
   /* project status: "done" | "wip" | "soon". Anything not listed is auto:
      pushed in the last 60 days = wip, otherwise done */
@@ -394,7 +395,7 @@ function render(){
  });
 }
 fetch(`https://api.github.com/users/${C.github}/repos?per_page=100&sort=pushed`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
- repos=d.filter(r=>!r.fork&&!C.hideRepos.includes(r.name)&&r.name.toLowerCase()!==C.github.toLowerCase());loaded=true;chips();render();
+ repos=d.filter(r=>!r.fork&&!C.hideRepos.includes(r.name)&&r.name.toLowerCase()!==C.github.toLowerCase());repos.sort((x,y)=>{const i=C.pinFirst.indexOf(x.name),j=C.pinFirst.indexOf(y.name);return (i<0?99:i)-(j<0?99:j)});loaded=true;chips();render();
 }).catch(()=>{$("#grid").innerHTML=`<p class="empty">${t("fail")} <a class="g" href="https://github.com/${C.github}">github.com/${C.github}</a></p>`});
 $("#q").addEventListener("input",render);
 
