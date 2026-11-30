@@ -238,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet">
   <div class="sheet-h"><div><h3 id="mt"></h3><div class="meta" id="mm"></div></div>
-  <div class="btns"><a class="btn p" id="mg" target="_blank" rel="noopener" style="padding:10px 20px" data-i="gh"></a><button class="x" id="mx" aria-label="Close">×</button></div></div>
+  <div class="btns"><a class="btn" id="ml" target="_blank" rel="noopener" style="padding:10px 20px;display:none" data-i="live"></a><a class="btn p" id="mg" target="_blank" rel="noopener" style="padding:10px 20px" data-i="gh"></a><button class="x" id="mx" aria-label="Close">×</button></div></div>
   <div class="md" id="md"></div>
 </div></div>
 
@@ -251,10 +251,10 @@ const C={
   email:"ahm169206@gmail.com",
   phone:"01023760745",
   whatsapp:"201023760745",
-  hideRepos:[],                 // repo names to hide
+  hideRepos:["Iron-Track"],                 // repo names to hide
   /* project status: "done" | "wip" | "soon". Anything not listed is auto:
      pushed in the last 60 days = wip, otherwise done */
-  status:{ /* "my-repo-name":"wip", */ },
+  status:{"GYM-AHMED-YASSER":"done","Gym-Tracker-Pro":"done"},
   /* planned projects that aren't on GitHub yet */
   upcoming:[ /* {en:"Name",ar:"الاسم",d_en:"Short description",d_ar:"وصف قصير"} */ ],
   /* leave period:"" to hide it, e.g. period:"Jul 2026 - Sep 2026" */
@@ -271,12 +271,13 @@ const C={
    {n:"C#",pct:55,en:"Learned at faculty",ar:"اتعلمتها في الكلية"}
   ],
   skills:[
-   {en:"Backend",ar:"الباك إند",items:["Node.js","Express.js","REST APIs","JWT Authentication","MVC Architecture"]},
-   {en:"Databases",ar:"قواعد البيانات",items:["MongoDB","Mongoose","SQL"]},
+   {en:"Frontend",ar:"الفرونت إند",items:["React","Vite","HTML","CSS","PWA"]},
+   {en:"Backend",ar:"الباك إند",items:["Node.js","Express.js","REST APIs"]},
+   {en:"Databases",ar:"قواعد البيانات",items:["SQL"]},
    {en:"Tools",ar:"الأدوات",items:["Git & GitHub","Postman","Vercel","VS Code"]},
-   {en:"Web basics",ar:"أساسيات الويب",items:["HTML","CSS"]},
+
    {en:"Fundamentals",ar:"الأساسيات",items:["OOP","Clean Code"]},
-   {en:"Currently learning",ar:"بتعلمه حاليًا",items:["TypeScript","Docker","Testing with Jest"],learn:1}
+   {en:"Currently learning",ar:"بتعلمه حاليًا",items:["JWT Authentication","MVC Architecture","MongoDB","Mongoose","TypeScript","Docker","Testing with Jest"],learn:1}
   ]
 };
 /* ================================== */
@@ -293,7 +294,7 @@ const T={en:{
  pt:"My <span class='g'>projects</span>",ps:"Everything from my GitHub. Open a project to read its README here.",
  q:"Search projects...",all:"All",more:"More projects are in progress and coming soon. Follow my GitHub to see them first.",
  wip:"In development",done:"Completed",soon:"Coming soon",nores:"No projects match your search.",nodesc:"Open to read the README.",
- upd:"Updated",fail:"Couldn't load projects right now. See them on GitHub.",load:"Loading README...",norm:"This project has no README yet.",gh:"View on GitHub",
+ upd:"Updated",fail:"Couldn't load projects right now. See them on GitHub.",load:"Loading README...",norm:"This project has no README yet.",gh:"View on GitHub",live:"Live demo",
  ct:"Let's <span class='g'>talk</span>",cs:"Open to internships, freelance work and collaboration."},
 ar:{
  n0:"الرئيسية",n1:"عني",n2:"المهارات",n3:"المشاريع",n4:"تواصل",nx:"الخبرات",hi:"أهلاً بيك في البورتفوليو بتاعي",edu:"طالب في كلية الحاسبات والمعلومات، جامعة المنصورة",xt:"<span class='g'>خبراتي</span>",xs:"التدريب والتعليم بتاعي.",name:"أحمد ياسر عطيه",iam:"أنا",
@@ -308,7 +309,7 @@ ar:{
  pt:"<span class='g'>مشاريعي</span>",ps:"كل مشاريعي من GitHub. افتح أي مشروع علشان تقرأ الـ README بتاعه هنا.",
  q:"ابحث في المشاريع...",all:"الكل",more:"في مشاريع تانية لسه تحت التطوير وجاية قريب. تابع GitHub بتاعي علشان تشوفها أول بأول.",
  wip:"قيد التطوير",done:"مكتمل",soon:"قريبًا",nores:"مفيش مشاريع مطابقة للبحث.",nodesc:"افتح علشان تقرأ الـ README.",
- upd:"آخر تحديث",fail:"مقدرناش نحمل المشاريع دلوقتي. شوفها على GitHub.",load:"جاري تحميل الـ README...",norm:"المشروع ده مفيهوش README لسه.",gh:"افتح على GitHub",
+ upd:"آخر تحديث",fail:"مقدرناش نحمل المشاريع دلوقتي. شوفها على GitHub.",load:"جاري تحميل الـ README...",norm:"المشروع ده مفيهوش README لسه.",gh:"افتح على GitHub",live:"لايف ديمو",
  ct:"<span class='g'>تواصل</span> معايا",cs:"متاح للتدريب والشغل الحر والتعاون."}};
 
 const $=s=>document.querySelector(s),H=document.documentElement;
@@ -400,7 +401,7 @@ $("#q").addEventListener("input",render);
 /* README modal */
 const M=$("#modal");
 async function openRepo(r){
- $("#mt").textContent=r.name;$("#mg").href=r.html_url;
+ $("#mt").textContent=r.name;$("#mg").href=r.html_url;{const l=$("#ml");if(r.homepage){l.href=r.homepage;l.style.display=""}else l.style.display="none"}
  $("#mm").innerHTML=(r.language?`<span class="lang">${esc(r.language)}</span>`:"")+`<span>★ ${r.stargazers_count}</span>`;
  $("#md").innerHTML=`<p>${t("load")}</p>`;M.classList.add("open");document.body.style.overflow="hidden";
  try{
