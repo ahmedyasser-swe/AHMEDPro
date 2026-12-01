@@ -172,6 +172,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .fact:nth-child(even),.skc:nth-child(even),.ct:nth-child(even),.card:nth-child(even),.ti:nth-child(even) .tc{--gc:255,46,67}
 .fact:hover,.skc:hover,.ct:hover,.tc:hover,.card:not(.up):hover{border-color:rgba(var(--gc),.65);box-shadow:0 0 0 1px rgba(var(--gc),.22),0 0 26px -6px rgba(var(--gc),.55);animation:flash .8s ease-out}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(var(--gc),0)}35%{box-shadow:0 0 0 1px rgba(var(--gc),.55),0 0 46px -2px rgba(var(--gc),.75)}100%{box-shadow:0 0 0 1px rgba(var(--gc),.22),0 0 26px -6px rgba(var(--gc),.55)}}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:24px}
+.cert{--gc:47,107,255;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;display:block;color:inherit;text-decoration:none;transition:box-shadow .35s,border-color .3s,transform .3s}
+.cert:hover{transform:translateY(-3px);border-color:rgba(var(--gc),.65);box-shadow:0 0 0 1px rgba(var(--gc),.22),0 0 26px -6px rgba(var(--gc),.55)}
+.cert img{width:100%;display:block;border-radius:12px;aspect-ratio:1279/899;object-fit:cover}
+.cert h3{font-size:17px;margin:14px 6px 4px}.cert p{color:var(--mute);font-size:14px;margin:0 6px 6px}
 </style>
 </head>
 <body>
@@ -221,6 +226,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <section id="experience"><div class="wrap">
   <h2 class="rv" data-i="xt"></h2><p class="sub rv" data-i="xs"></p>
   <div class="tl" id="tl"></div>
+</div></section>
+
+<section id="events"><div class="wrap">
+  <h2 class="rv" data-i="evt"></h2><p class="sub rv" data-i="evs"></p>
+  <div class="certs"><a class="cert rv" href="certs/7d-summit-2026.jpg" target="_blank" rel="noopener"><img src="certs/7d-summit-2026.jpg" alt="7D Summit 2026 certificate of participation" loading="lazy"><h3 data-i="ev1"></h3><p data-i="ev1d"></p></a></div>
 </div></section>
 
 <section id="projects"><div class="wrap">
@@ -283,7 +293,7 @@ const C={
 };
 /* ================================== */
 const T={en:{
- n0:"Home",n1:"About",n2:"Skills",n3:"Projects",n4:"Contact",nx:"Experience",hi:"Welcome to my portfolio",edu:"Student at the Faculty of Computers and Information, Mansoura University",xt:"My <span class='g'>experience</span>",xs:"My training and education.",name:"Ahmed Yasser Attia",iam:"I am a",
+ n0:"Home",n1:"About",n2:"Skills",n3:"Projects",n4:"Contact",nx:"Experience",hi:"Welcome to my portfolio",edu:"Student at the Faculty of Computers and Information, Mansoura University",evt:"Events & <span class='g'>certificates</span>",evs:"Events I attended and certificates I earned.",ev1:"7D Summit 2026",ev1d:"Certificate of participation. 24 November 2026.",xt:"My <span class='g'>experience</span>",xs:"My training and education.",name:"Ahmed Yasser Attia",iam:"I am a",
  roles:["Software Engineer","Backend Developer","Node.js Developer","API Developer"],
  lead:"I build fast, reliable backend systems and keep learning by shipping real projects. Everything I've built is below, straight from my GitHub.",
  b1:"View my projects",b2:"Contact me",sc:"Scroll down",
@@ -298,7 +308,7 @@ const T={en:{
  upd:"Updated",fail:"Couldn't load projects right now. See them on GitHub.",load:"Loading README...",norm:"This project has no README yet.",gh:"View on GitHub",live:"Live demo",
  ct:"Let's <span class='g'>talk</span>",cs:"Open to internships, freelance work and collaboration."},
 ar:{
- n0:"الرئيسية",n1:"عني",n2:"المهارات",n3:"المشاريع",n4:"تواصل",nx:"الخبرات",hi:"أهلاً بيك في البورتفوليو بتاعي",edu:"طالب في كلية الحاسبات والمعلومات، جامعة المنصورة",xt:"<span class='g'>خبراتي</span>",xs:"التدريب والتعليم بتاعي.",name:"أحمد ياسر عطيه",iam:"أنا",
+ n0:"الرئيسية",n1:"عني",n2:"المهارات",n3:"المشاريع",n4:"تواصل",nx:"الخبرات",hi:"أهلاً بيك في البورتفوليو بتاعي",edu:"طالب في كلية الحاسبات والمعلومات، جامعة المنصورة",evt:"الفعاليات و<span class='g'>الشهادات</span>",evs:"فعاليات حضرتها وشهادات حصلت عليها.",ev1:"7D Summit 2026",ev1d:"شهادة حضور. 24 نوفمبر 2026.",xt:"<span class='g'>خبراتي</span>",xs:"التدريب والتعليم بتاعي.",name:"أحمد ياسر عطيه",iam:"أنا",
  roles:["Software Engineer","Backend Developer","Node.js Developer","API Developer"],
  lead:"بعمل أنظمة باك إند سريعة وموثوقة، وبتعلم أكتر مع كل مشروع بعمله. كل شغلي موجود تحت، متجاب مباشرة من GitHub.",
  b1:"شوف مشاريعي",b2:"تواصل معايا",sc:"انزل لتحت",
