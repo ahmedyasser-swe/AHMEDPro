@@ -43,6 +43,8 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:8
 .links{display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:600;color:var(--mute);font-size:14.5px;box-shadow:0 18px 44px -22px rgba(0,0,0,.95),0 0 40px -18px rgba(47,107,255,.7)}
 .links a{padding:8px 18px;border-radius:999px;transition:color .25s,background .25s,box-shadow .25s}
 .links a:hover{color:var(--text)}
+.links a:not(.act):hover{background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 6px 18px -14px rgba(0,0,0,.9)}
+.links a.act:hover{box-shadow:0 6px 18px -12px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.22) inset,0 0 20px -6px rgba(255,46,67,.85)}
 .links a.act{color:#fff;background:var(--grad);box-shadow:0 6px 18px -12px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08) inset}
 .burger{display:none}
 .ctl{display:flex;gap:8px}
@@ -115,9 +117,10 @@ h1{font-size:clamp(40px,7vw,80px);letter-spacing:-.028em;line-height:1.06;font-w
 .photo-wrap{aspect-ratio:1;border-radius:50%;padding:5px;background:var(--grad);justify-self:center;width:100%;max-width:380px;box-shadow:0 0 80px -20px rgba(47,107,255,.6)}
 .ph{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--panel);display:grid;place-items:center}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:42% 30%}
-.photo-wrap{transition:box-shadow .4s,transform .4s,filter .4s}
-.photo-wrap:hover,.photo-wrap:focus-within{transform:translateY(-5px);filter:brightness(1.05) saturate(1.06);animation:pflash 1s ease-out both}
-@keyframes pflash{0%{box-shadow:0 0 80px -20px rgba(47,107,255,.6)}38%{box-shadow:0 0 0 1px rgba(47,107,255,.5),0 0 40px 4px rgba(47,107,255,.85),0 0 96px -6px rgba(255,46,67,.6)}100%{box-shadow:0 0 0 1px rgba(47,107,255,.34),0 0 34px -4px rgba(47,107,255,.8),0 0 92px -14px rgba(255,46,67,.55)}}
+/* photo stays a static, solid painted element: no filter, no transform, no animation.
+   the hover highlight only brightens the ring and adds glow, so the image pixels never change */
+.photo-wrap{transition:box-shadow .35s,background .35s}
+.photo-wrap:hover,.photo-wrap:focus-within{background:var(--grad-t);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 0 0 2px rgba(255,255,255,.08),0 0 64px -6px rgba(47,107,255,.9),0 0 120px -12px rgba(255,46,67,.55)}
 .ini{font:800 90px var(--disp)}
 .scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute);font-size:13px;transition:opacity .4s}
 .scroll.off{opacity:0;pointer-events:none}
@@ -225,7 +228,6 @@ html{scroll-behavior:auto}
 section[id],header[id]{scroll-margin-top:84px}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes navdrop{from{translate:0 -110%}to{translate:0 0}}
-@keyframes popin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 #nav{animation:navdrop .55s cubic-bezier(.2,.8,.2,1) both}
 .hero-in>div:first-child>*:not(h1){animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 .hero-in>div:first-child>*:nth-child(1){animation-delay:0s}
@@ -233,7 +235,6 @@ section[id],header[id]{scroll-margin-top:84px}
 .hero-in>div:first-child>*:nth-child(4){animation-delay:.16s}
 .hero-in>div:first-child>*:nth-child(5){animation-delay:.22s}
 .hero-in>div:first-child>*:nth-child(6){animation-delay:.28s}
-.photo-wrap{animation:popin .7s cubic-bezier(.2,.8,.2,1) .1s both}
 #hero h1 .w{display:inline-block;opacity:0;transform:translateY(.34em);filter:blur(7px);background-repeat:no-repeat;
  background-image:var(--grad-t);-webkit-background-clip:text;background-clip:text;
  transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1),filter .5s cubic-bezier(.2,.8,.2,1);
@@ -272,7 +273,7 @@ h2.in:after{width:76px}
 .lgi em{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){
  #hero h1 .w{opacity:1;transform:none;filter:none;animation:none;transition:none}
- .hero-in>div:first-child>*,.photo-wrap,#nav,.orb{animation:none}
+ .hero-in>div:first-child>*,#nav,.orb{animation:none}
  .photo-wrap,.photo-wrap:hover{transition:none;transform:none;filter:none;animation:none}
  .btn:before{display:none}
  .btn,.chip,.ib,.links a,.card{transition:none}
@@ -590,19 +591,8 @@ if(!RM.matches){
    b.addEventListener("pointerleave",()=>{b.style.setProperty("--mx","0px");b.style.setProperty("--my","0px")});
   });
  }
- const o1=document.querySelector(".o1"),o2=document.querySelector(".o2"),o3=document.querySelector(".o3");
- const hi=document.querySelector(".hero-in");let s1=0,s2=0,s3=0,sh=0,t1=0,raf=0;
- addEventListener("scroll",()=>{
-  t1=Math.min(scrollY,1200);
-  if(!raf)raf=requestAnimationFrame(()=>{
-   s1+=(t1-s1)*.12;s2+=(t1-s2)*.09;s3+=(t1-s3)*.15;sh+=(t1-sh)*.12;
-   o1.style.setProperty("--py",(-s1*.07).toFixed(1)+"px");
-   o2.style.setProperty("--py",(-s2*.04).toFixed(1)+"px");
-   o3.style.setProperty("--py",(-s3*.1).toFixed(1)+"px");
-   hi.style.setProperty("--hy",(-sh*.06).toFixed(1)+"px");
-   raf=0;
-  });
- },{passive:true});
+ /* no scroll-driven style writes: they re-rastered the blurred orbs (and the hero
+    subtree) on every scroll tick, which is what blanked the profile photo mid-scroll */
  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
   const id=a.getAttribute("href");if(!id||id.length<2)return;
   const el=document.querySelector(id);if(!el)return;
