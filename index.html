@@ -226,7 +226,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .cert h3{font-size:17px;margin:14px 6px 4px}.cert p{color:var(--mute);font-size:14px;margin:0 6px 6px}
 /* ===== motion + polish layer ===== */
 html{scroll-behavior:auto}
-section[id],header[id]{scroll-margin-top:84px}
+section[id],header[id]{scroll-margin-top:0}
+#contact{min-height:calc(100vh - 60px)}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes navdrop{from{translate:0 -110%}to{translate:0 0}}
 #nav{animation:navdrop .55s cubic-bezier(.2,.8,.2,1) both}
@@ -594,16 +595,46 @@ if(!RM.matches){
  }
  /* no scroll-driven style writes: they re-rastered the blurred orbs (and the hero
     subtree) on every scroll tick, which is what blanked the profile photo mid-scroll */
- document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
-  const id=a.getAttribute("href");if(!id||id.length<2)return;
-  const el=document.querySelector(id);if(!el)return;
-  e.preventDefault();
-  const to=el.getBoundingClientRect().top+scrollY-84,from=scrollY,dist=to-from;
-  const dur=Math.min(1100,Math.max(420,Math.abs(dist)*.55));let t0=0;
-  const step=ts=>{if(!t0)t0=ts;const q=Math.min((ts-t0)/dur,1);const ez=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;scrollTo(0,from+dist*ez);if(q<1)requestAnimationFrame(step)};
-  requestAnimationFrame(step);
- }));
 }
+
+/* ---- in-page nav: land each section heading just under the fixed nav ---- */
+const NAV_GAP=16;
+const navH=()=>Math.round($("#nav").getBoundingClientRect().height)||82;
+/* target = the section box top + its own top padding (where the heading sits),
+   minus the nav and a small gap, so nothing of the section above stays on screen */
+function scrollTarget(el){
+ const pad=parseFloat(getComputedStyle(el).paddingTop)||0;
+ const raw=el.getBoundingClientRect().top+scrollY+pad-navH()-NAV_GAP;
+ const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+ return Math.max(0,Math.min(Math.round(raw),max));
+}
+function settle(el){
+ let last=scrollY,still=0,t0=performance.now(),done=false;
+ const off=()=>{removeEventListener("wheel",stop);removeEventListener("touchstart",stop);removeEventListener("keydown",stop)};
+ const stop=()=>{done=true;off()};
+ addEventListener("wheel",stop,{passive:true});
+ addEventListener("touchstart",stop,{passive:true});
+ addEventListener("keydown",stop);
+ const tick=()=>{
+  if(done)return;
+  if(Math.abs(scrollY-last)<1)still++;else{still=0;last=scrollY}
+  if(still>8||performance.now()-t0>2600){
+   const want=scrollTarget(el),d=Math.abs(want-scrollY);
+   if(d>2&&d<=80)scrollTo({top:want,behavior:"auto"});
+   $("#nav").classList.remove("hide");
+   done=true;off();return;
+  }
+  requestAnimationFrame(tick);
+ };
+ requestAnimationFrame(tick);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
+ const id=a.getAttribute("href");if(!id||id.length<2)return;
+ const el=document.querySelector(id);if(!el)return;
+ e.preventDefault();
+ scrollTo({top:scrollTarget(el),behavior:RM.matches?"auto":"smooth"});
+ settle(el);
+}));
 
 apply();
 </script>
