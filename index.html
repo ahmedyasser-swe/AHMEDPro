@@ -145,6 +145,7 @@ h1{font-size:clamp(40px,7vw,80px);letter-spacing:-.028em;line-height:1.06;font-w
 .tc:hover{border-color:var(--blue);transform:translateY(-4px)}
 .tc h3{font-size:20px;margin-bottom:6px}.tc .org{color:var(--blue);font-weight:600}.tc .per{color:var(--mute);font-size:14px;margin-top:2px}
 .tc ul{margin-top:14px;padding-inline-start:20px;color:var(--mute)}.tc li{margin-bottom:6px}
+.tc .certlink{margin-top:16px;padding:10px 20px}
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}@media(max-width:980px){.sk{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.sk{grid-template-columns:1fr}}
 .skc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .3s,transform .3s}
 .skc:hover{border-color:var(--blue);transform:translateY(-5px)}
@@ -223,8 +224,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,360px));gap:24px}
 .cert{--gc:47,107,255;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;display:block;color:inherit;text-decoration:none;transition:box-shadow .35s,border-color .3s,transform .3s}
 .cert:hover{transform:translateY(-3px);border-color:rgba(var(--gc),.65);box-shadow:0 0 0 1px rgba(var(--gc),.22),0 0 26px -6px rgba(var(--gc),.55)}
-.cert img{width:100%;display:block;border-radius:12px;aspect-ratio:1279/899;object-fit:cover}
-.cert h3{font-size:17px;margin:14px 6px 4px}.cert p{color:var(--mute);font-size:14px;margin:0 6px 6px}
+.cert img{width:100%;display:block;border-radius:12px;aspect-ratio:1;object-fit:contain}
+.cert h3{font-size:17px;margin:14px 6px 4px;min-height:2.3em}.cert p{color:var(--mute);font-size:14px;margin:0 6px 6px;min-height:3.4em}
 /* ===== motion + polish layer ===== */
 html{scroll-behavior:auto}
 section[id],header[id]{scroll-margin-top:0}
@@ -337,9 +338,9 @@ h2.in:after{width:76px}
   <div class="tl" id="tl"></div>
 </div></section>
 
-<section id="events"><div class="wrap">
+<section id="certificates"><div class="wrap">
   <h2 class="rv" data-i="evt"></h2><p class="sub rv" data-i="evs"></p>
-  <div class="certs"><a class="cert rv" href="certs/7d-summit-2026.jpg" target="_blank" rel="noopener"><img src="certs/7d-summit-2026.jpg" alt="7D Summit 2026 certificate of participation" loading="lazy"><h3 data-i="ev1"></h3><p data-i="ev1d"></p></a></div>
+  <div class="certs"><a class="cert rv" href="certs/7d-summit-2026.jpg" target="_blank" rel="noopener"><img src="certs/7d-summit-2026.jpg" alt="7D Summit 2026 certificate of participation" loading="lazy"><h3 data-i="ev1"></h3><p data-i="ev1d"></p></a><a class="cert rv" id="ccic-cert" href="certs/ccic-nodejs-2026.jpg" target="_blank" rel="noopener"><img src="certs/ccic-nodejs-2026.jpg" alt="CCIC Back End Web Development using Node.js certificate" loading="lazy"><h3 data-i="ev2"></h3><p data-i="ev2d"></p></a></div>
 </div></section>
 
 <section id="projects"><div class="wrap">
@@ -379,7 +380,7 @@ const C={
   upcoming:[ /* {en:"Name",ar:"الاسم",d_en:"Short description",d_ar:"وصف قصير"} */ ],
   /* leave period:"" to hide it, e.g. period:"Jul 2026 - Sep 2026" */
   experience:[
-   {en:"Backend Development Training (Node.js)",ar:"تدريب باك إند (Node.js)",org_en:"Faculty of Computers and Information, Mansoura University",org_ar:"كلية الحاسبات والمعلومات، جامعة المنصورة",period:"",
+   {en:"Backend Development Training (Node.js)",ar:"تدريب باك إند (Node.js)",org_en:"CCIC (Consulting of Computers and Information Center) · Faculty of Computers and Information, Mansoura University",org_ar:"مركز استشارات الحاسبات والمعلومات (CCIC) · كلية الحاسبات والمعلومات، جامعة المنصورة",period:"Aug 2026 – Oct 2026",period_ar:"أغسطس – أكتوبر 2026",cert:1,
     pts_en:["Hands-on training in backend development with Node.js and Express","Building and testing REST APIs","Working with databases and Git/GitHub on real projects"],
     pts_ar:["تدريب عملي على تطوير الباك إند بـ Node.js و Express","بناء واختبار REST APIs","الشغل مع قواعد البيانات و Git/GitHub على مشاريع حقيقية"]},
    {en:"Software Engineering Student",ar:"طالب هندسة برمجيات",org_en:"Faculty of Computers and Information, Mansoura University",org_ar:"كلية الحاسبات والمعلومات، جامعة المنصورة",period:"",pts_en:[],pts_ar:[]}
@@ -402,7 +403,7 @@ const C={
 };
 /* ================================== */
 const T={en:{
- n0:"Home",n1:"About",n2:"Skills",n3:"Projects",n4:"Contact",nx:"Experience",hi:"Welcome to my portfolio",edu:"Student at the Faculty of Computers and Information, Mansoura University",evt:"Events & <span class='g'>certificates</span>",evs:"Events I attended and certificates I earned.",ev1:"7D Summit 2026",ev1d:"Certificate of participation. 24 November 2026.",xt:"My <span class='g'>experience</span>",xs:"My training and education.",name:"Ahmed Yasser Attia",cname:"Ahmed Yasser",iam:"I am a",
+ n0:"Home",n1:"About",n2:"Skills",n3:"Projects",n4:"Contact",nx:"Experience",hi:"Welcome to my portfolio",edu:"Student at the Faculty of Computers and Information, Mansoura University",evt:"Events & <span class='g'>certificates</span>",evs:"Events I attended and certificates I earned.",ev1:"7D Summit 2026",ev1d:"Certificate of participation. 24 November 2026.",ev2:"Back End Web Development using Node.js",ev2d:"CCIC certificate. 75 training hours. August – October 2026.",cl:"Certificate",xt:"My <span class='g'>experience</span>",xs:"My training and education.",name:"Ahmed Yasser Attia",cname:"Ahmed Yasser",iam:"I am a",
  roles:["Software Engineer","Backend Developer","Node.js Developer","API Developer"],
  lead:"I build fast, reliable backend systems and keep learning by shipping real projects. Everything I've built is below, straight from my GitHub.",
  b1:"View my projects",b2:"Contact me",sc:"Scroll down",
@@ -417,7 +418,7 @@ const T={en:{
  upd:"Updated",fail:"Couldn't load projects right now. See them on GitHub.",load:"Loading README...",norm:"This project has no README yet.",gh:"View on GitHub",live:"Live demo",
  ct:"Let's <span class='g'>talk</span>",cs:"Open to internships, freelance work and collaboration."},
 ar:{
- n0:"الرئيسية",n1:"عني",n2:"المهارات",n3:"المشاريع",n4:"تواصل",nx:"الخبرات",hi:"أهلاً بيك في البورتفوليو بتاعي",edu:"طالب في كلية الحاسبات والمعلومات، جامعة المنصورة",evt:"الفعاليات و<span class='g'>الشهادات</span>",evs:"فعاليات حضرتها وشهادات حصلت عليها.",ev1:"7D Summit 2026",ev1d:"شهادة حضور. 24 نوفمبر 2026.",xt:"<span class='g'>خبراتي</span>",xs:"التدريب والتعليم بتاعي.",name:"أحمد ياسر عطيه",cname:"أحمد ياسر",iam:"أنا",
+ n0:"الرئيسية",n1:"عني",n2:"المهارات",n3:"المشاريع",n4:"تواصل",nx:"الخبرات",hi:"أهلاً بيك في البورتفوليو بتاعي",edu:"طالب في كلية الحاسبات والمعلومات، جامعة المنصورة",evt:"الفعاليات و<span class='g'>الشهادات</span>",evs:"فعاليات حضرتها وشهادات حصلت عليها.",ev1:"7D Summit 2026",ev1d:"شهادة حضور. 24 نوفمبر 2026.",ev2:"تطوير الويب للباك إند باستخدام Node.js",ev2d:"شهادة من CCIC. 75 ساعة تدريب. أغسطس – أكتوبر 2026.",cl:"الشهادة",xt:"<span class='g'>خبراتي</span>",xs:"التدريب والتعليم بتاعي.",name:"أحمد ياسر عطيه",cname:"أحمد ياسر",iam:"أنا",
  roles:["Software Engineer","Backend Developer","Node.js Developer","API Developer"],
  lead:"بعمل أنظمة باك إند سريعة وموثوقة، وبتعلم أكتر مع كل مشروع بعمله. كل شغلي موجود تحت، متجاب مباشرة من GitHub.",
  b1:"شوف مشاريعي",b2:"تواصل معايا",sc:"انزل لتحت",
@@ -498,9 +499,9 @@ function apply(){
  document.title=t("name")+" | Software Engineer";
  $("#sk").innerHTML=`<div class="skc main rv" style="--i:0"><h3>${lang==="ar"?"لغات البرمجة":"Programming languages"}</h3><div class="lg">${C.langs.map(l=>`<div class="lgi ${l.pct>=80?"top":""}"><div class="lh"><b>${l.n}</b><em data-n="${l.pct}">${l.pct}%</em></div><small>${l[lang]}</small><div class="lv"><i style="--w:${l.pct}%"></i></div></div>`).join("")}</div></div>`+C.skills.map((g,gi)=>`<div class="skc rv ${g.learn?"learn":""}" style="--i:${gi+1}"><h3>${g[lang]}</h3><div class="tags">${g.items.map((i,ii)=>`<span style="--i:${ii}">${i}</span>`).join("")}</div></div>`).join("");
  document.querySelectorAll("#sk .rv").forEach(e=>io.observe(e));
- $("#tl").innerHTML=C.experience.map((x,i)=>`<div class="ti" style="--i:${i}"><div class="tc"><h3>${x[lang]}</h3><div class="org">${x["org_"+lang]}</div>${x.period?`<div class="per">${x.period}</div>`:""}${x["pts_"+lang].length?`<ul>${x["pts_"+lang].map(p=>`<li>${p}</li>`).join("")}</ul>`:""}</div></div>`).join("");
+ $("#tl").innerHTML=C.experience.map((x,i)=>`<div class="ti" style="--i:${i}"><div class="tc"><h3>${x[lang]}</h3><div class="org">${x["org_"+lang]}</div>${(x["period_"+lang]||x.period)?`<div class="per">${x["period_"+lang]||x.period}</div>`:""}${x["pts_"+lang].length?`<ul>${x["pts_"+lang].map(p=>`<li>${p}</li>`).join("")}</ul>`:""}${x.cert?`<a class="certlink btn o" href="#ccic-cert">${t("cl")}</a>`:""}</div></div>`).join("");
  document.querySelectorAll("#tl .ti").forEach(e=>io.observe(e));
- heroSplit();ci=0;del=false;r=0;tw();chips();render();obs();
+ heroSplit();ci=0;del=false;r=0;tw();chips();render();obs();bindAnchors();
 }
 $("#lg").onclick=()=>{lang=lang==="ar"?"en":"ar";set("lang",lang);apply()};
 $("#tg").onclick=()=>{theme=theme==="dark"?"light":"dark";set("theme",theme);apply()};
@@ -629,13 +630,17 @@ function settle(el){
  };
  requestAnimationFrame(tick);
 }
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{
- const id=a.getAttribute("href");if(!id||id.length<2)return;
- const el=document.querySelector(id);if(!el)return;
- e.preventDefault();
- scrollTo({top:scrollTarget(el),behavior:RM.matches?"auto":"smooth"});
- settle(el);
-}));
+function bindAnchors(){document.querySelectorAll('a[href^="#"]').forEach(a=>{
+ if(a.dataset.ab)return;a.dataset.ab="1";
+ a.addEventListener("click",e=>{
+  const id=a.getAttribute("href");if(!id||id.length<2)return;
+  const el=document.querySelector(id);if(!el)return;
+  e.preventDefault();
+  scrollTo({top:scrollTarget(el),behavior:RM.matches?"auto":"smooth"});
+  settle(el);
+ });
+});}
+bindAnchors();
 
 apply();
 </script>
