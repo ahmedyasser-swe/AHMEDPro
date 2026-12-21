@@ -287,12 +287,58 @@ h2.in:after{width:76px}
  #spot{display:none}
 }
 </style>
+
+<style>
+/* ===== AY intro / loader ===== */
+#intro{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;transition:opacity .5s ease}
+#intro.done{opacity:0;pointer-events:none}
+html.nointro #intro{display:none}
+#ibadge{width:min(44vmin,300px);aspect-ratio:1/1;border-radius:23%;background:linear-gradient(160deg,#0d1019,#080a11 60%,#0a0c14);
+ border:1px solid rgba(46,55,88,.85);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -1px 0 rgba(0,0,0,.6);
+ display:grid;place-items:center;overflow:hidden;transform-origin:50% 50%;will-change:transform,opacity}
+#ibadge{position:relative;padding-bottom:14%}
+#imark{width:74%;height:74%;overflow:visible;margin-bottom:2%}
+#imark .dpm{fill:none;stroke:#cfd6ee;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+#imark .fll{fill:url(#igrad)}
+#iload{position:absolute;left:13%;right:13%;bottom:7.5%;display:flex;align-items:center;gap:9px}
+#ibar{flex:1;height:2px;border-radius:2px;background:rgba(139,147,179,.22);overflow:hidden}
+#ibar i{display:block;height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#ff2e43,#c34c84,#2f6bff);transition:width .18s linear}
+#ipct{font:700 10px/1 var(--disp);letter-spacing:.06em;color:var(--mute);min-width:32px;text-align:end;font-variant-numeric:tabular-nums}
+#ilbl{font:600 10px/1 var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);opacity:.75;margin-top:10px}
+html.zooming #hero{animation:zoomthru .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zoomthru{from{opacity:.25;transform:scale(1.055)}to{opacity:1;transform:none}}
+.nbadge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;margin-inline-end:9px;vertical-align:-8px;
+ background:linear-gradient(160deg,#0d1019,#080a11 60%,#0a0c14);border:1px solid rgba(46,55,88,.9);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.7),0 3px 10px rgba(0,0,0,.45);
+ opacity:0;transform:scale(.6);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.nbadge svg{width:70%;height:70%;display:block}
+html.docked .nbadge{opacity:1;transform:none}
+@media(max-width:520px){.nbadge{width:26px;height:26px;border-radius:8px;vertical-align:-7px}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}.nbadge{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem("ayIntro")==="1"||matchMedia("(prefers-reduced-motion:reduce)").matches){document.documentElement.classList.add("nointro","docked");}}catch(e){}</script>
+<div id="intro" aria-hidden="true">
+ <div id="ibadge">
+  <svg id="imark" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+   <defs>
+    <linearGradient id="igrad" gradientUnits="userSpaceOnUse" x1="40" y1="120" x2="960" y2="0">
+     <stop offset="0" stop-color="#ff2e43"/><stop offset=".18" stop-color="#e83f4d"/><stop offset=".40" stop-color="#c34c84"/><stop offset=".60" stop-color="#9057b8"/><stop offset=".78" stop-color="#4062f0"/><stop offset="1" stop-color="#2f6bff"/>
+    </linearGradient>
+    <clipPath id="ifclip"><rect id="ifrect" x="-20" y="1020" width="1040" height="0"/></clipPath>
+   </defs>
+   <g id="idraw"><path class="dpm" d="M85.0 720.6764360353676 301.1859271625549 279.3235639646324H509.6738391145737L537.8998948865394 720.6764360353676H393.56210968898785L391.6376058863538 654.6018054782662H263.97885364496386L234.46979533790886 720.6764360353676ZM310.1669449081803 551.9616026711185H388.4300995486305L384.5810919433624 399.92580226303096H378.8075805354604Z"/><path class="dpm" d="M531.3822420082855 720.6764360353676 562.1743028504297 578.2631546404501 486.47715328015835 279.3235639646324H635.9469486180673L661.6069993198541 443.54788845606873H666.0975081926669L762.3226983243678 279.3235639646324H915.0000000000001L712.2855994558834 578.2631546404501L681.493538613739 720.6764360353676Z"/></g>
+   <g clip-path="url(#ifclip)"><path class="fll" d="M85.0 720.6764360353676 301.1859271625549 279.3235639646324H509.6738391145737L537.8998948865394 720.6764360353676H393.56210968898785L391.6376058863538 654.6018054782662H263.97885364496386L234.46979533790886 720.6764360353676ZM310.1669449081803 551.9616026711185H388.4300995486305L384.5810919433624 399.92580226303096H378.8075805354604Z"/><path class="fll" d="M531.3822420082855 720.6764360353676 562.1743028504297 578.2631546404501 486.47715328015835 279.3235639646324H635.9469486180673L661.6069993198541 443.54788845606873H666.0975081926669L762.3226983243678 279.3235639646324H915.0000000000001L712.2855994558834 578.2631546404501L681.493538613739 720.6764360353676Z"/></g>
+  </svg>
+  <div id="iload"><div id="ibar"><i id="ifill"></i></div><div id="ipct">1%</div></div>
+ </div>
+</div>
+
 <canvas id="cv"></canvas><div id="spot"></div><div id="dot"></div><div id="ring"></div>
 
 <nav id="nav"><div class="wrap">
-  <a href="#hero" class="logo"><span class="g">A</span>hmed.</a>
+  <a href="#hero" class="logo"><span class="nbadge" id="nbadge" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="ngrad" gradientUnits="userSpaceOnUse" x1="40" y1="120" x2="960" y2="0"><stop offset="0" stop-color="#ff2e43"/><stop offset=".18" stop-color="#e83f4d"/><stop offset=".40" stop-color="#c34c84"/><stop offset=".60" stop-color="#9057b8"/><stop offset=".78" stop-color="#4062f0"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><path fill="url(#ngrad)" fill-rule="evenodd" d="M85.0 720.6764360353676 301.1859271625549 279.3235639646324H509.6738391145737L537.8998948865394 720.6764360353676H393.56210968898785L391.6376058863538 654.6018054782662H263.97885364496386L234.46979533790886 720.6764360353676ZM310.1669449081803 551.9616026711185H388.4300995486305L384.5810919433624 399.92580226303096H378.8075805354604Z"/><path fill="url(#ngrad)" fill-rule="evenodd" d="M531.3822420082855 720.6764360353676 562.1743028504297 578.2631546404501 486.47715328015835 279.3235639646324H635.9469486180673L661.6069993198541 443.54788845606873H666.0975081926669L762.3226983243678 279.3235639646324H915.0000000000001L712.2855994558834 578.2631546404501L681.493538613739 720.6764360353676Z"/></svg></span><span class="g">A</span>hmed.</a>
   <div class="links"><a href="#hero"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg><span data-i="n0"></span></a><a href="#about" data-i="n1"></a><a href="#skills" data-i="n2"></a><a href="#experience" data-i="nx"></a><a href="#projects" data-i="n3"></a><a href="#contact" data-i="n4"></a></div>
   <div class="ctl"><button class="ib burger" id="bg" aria-label="Menu">☰</button><button class="ib" id="tg" aria-label="Theme">☀️</button><button class="ib" id="lg" aria-label="Language">عربي</button></div>
 </div></nav>
@@ -643,6 +689,63 @@ function bindAnchors(){document.querySelectorAll('a[href^="#"]').forEach(a=>{
 bindAnchors();
 
 apply();
+</script>
+<script>
+(function(){
+ var intro=document.getElementById('intro');
+ if(!intro) return;
+ var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var seen=false; try{seen=sessionStorage.getItem('ayIntro')==='1';}catch(e){}
+ if(reduce||seen){intro.remove();document.documentElement.classList.add('docked');return;}
+ try{sessionStorage.setItem('ayIntro','1');}catch(e){}
+ var badge=document.getElementById('ibadge'), fill=document.getElementById('ifill'), pct=document.getElementById('ipct');
+ try{ if((localStorage.getItem('lang')||'en')==='ar'){ var lb=document.getElementById('ilbl'); if(lb) lb.textContent='جارٍ التحميل'; } }catch(e){}
+ var ifrect=document.getElementById('ifrect'), draw=document.getElementById('idraw');
+ var t0=performance.now(), p=1, target=0, realLoaded=false, done=false;
+ var imgs=[].slice.call(document.images);
+ function imgReady(im){return im.complete&&im.naturalWidth>0;}
+ function realProgress(){
+   var n=imgs.length||1, ok=imgs.filter(imgReady).length;
+   var f=document.fonts? (document.fonts.status==='loaded'?1:0.55):1;
+   var rs=document.readyState==='complete'?1:0.5;
+   return Math.min(1,(ok/n)*0.55+f*0.3+rs*0.15);
+ }
+ addEventListener('load',function(){realLoaded=true;});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){realLoaded=true;});
+ function frame(now){
+   var el=(now-t0)/1000;
+   /* the mark draws then fills while the page loads */
+   var dp=Math.min(1,Math.max(0,(el-0.10)/0.72));
+   var paths=draw.querySelectorAll('path');
+   for(var i=0;i<paths.length;i++){
+     var st=0.10+i*0.06, pp=Math.min(1,Math.max(0,(el-st)/0.72)), e=1-Math.pow(1-pp,3);
+     paths[i].style.strokeDasharray='1'; paths[i].setAttribute('pathLength','1');
+     paths[i].style.strokeDashoffset=(1-e).toFixed(4);
+   }
+   draw.style.opacity=(1-Math.min(1,Math.max(0,(el-0.95)/0.25))).toFixed(3);
+   /* percentage: real loading, with a floor so it never stalls */
+   var real=realProgress(), floorp=Math.min(1, el/1.45);
+   target=Math.max(real, floorp, realLoaded?1:0);
+   if(el>2.1) target=1;
+   p+= (target*100-p)*0.12;
+   if(p>99.4&&target>=1) p=100;
+   var shown=Math.max(1,Math.min(100,Math.round(p)));
+   fill.style.width=shown+'%'; pct.textContent=shown+'%';
+   var f=shown/100, HH=452, Y0=728;
+   ifrect.setAttribute('y',(Y0-HH*f).toFixed(1)); ifrect.setAttribute('height',(HH*f).toFixed(1));
+   if(shown>=100&&!done){ done=true; setTimeout(reveal,220); return; }
+   requestAnimationFrame(frame);
+ }
+ function reveal(){
+   document.documentElement.classList.add('zooming');
+   badge.style.transition='transform .62s cubic-bezier(.4,0,.7,1),opacity .62s ease';
+   badge.style.transform='scale(2.35)'; badge.style.opacity='0';
+   intro.classList.add('done');
+   setTimeout(function(){ document.documentElement.classList.add('docked'); },380);
+   setTimeout(function(){ intro.remove(); },760);
+ }
+ requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
